@@ -1,0 +1,61 @@
+{
+  "workflow_name": "job search",
+  "objective": "Find and extract job locations from job detail listings on Unstop.",
+  "demonstration_summary": {
+    "what_user_did": [
+      "Navigated to Unstop homepage.",
+      "Clicked on the Jobs section to view open job listings.",
+      "Selected a job listing for 'Pre Sales Executive' at TopRock Global Pvt. Ltd.",
+      "Highlighted the job location 'Chennai' on the job details page."
+    ],
+    "why": "The user wanted to inspect specific job details on Unstop to find where the position is located."
+  },
+  "search_recipe": {
+    "domain": "unstop.com",
+    "search_url_template": "https://unstop.com/job?oppstatus=open",
+    "params": {
+      "query": "",
+      "location": ""
+    },
+    "ui_steps": [
+      "Go to unstop.com",
+      "Click on Jobs tab to open active listings",
+      "Click on a job card to view detail page"
+    ],
+    "result_card_hints": "Job cards display job title, hiring company name, experience required, work mode, and location summary."
+  },
+  "fields": [
+    {
+      "name": "job_location",
+      "label": "Job Location",
+      "type": "text",
+      "required": false,
+      "description": "The city or geographic location where the job is based.",
+      "synonyms": [
+        "location",
+        "work location",
+        "city",
+        "job location(s)"
+      ],
+      "examples_seen": [
+        "Chennai"
+      ]
+    }
+  ],
+  "rules": [
+    "Navigate to the full job details page to verify complete location information.",
+    "Look under the 'Job Location(s)' section or detail summary header to extract the primary work location."
+  ],
+  "verification": [
+    "Ensure job location field is not empty.",
+    "Confirm location format specifies a city or valid remote status."
+  ],
+  "uncertainties": [
+    "The demonstration did not enter a specific search query or location filter prior to selecting a job card."
+  ],
+  "clarifications": "",
+  "created_at": "2026-12-19T23:20:24",
+  "source_demonstration": "C:\\Users\\ASUS\\Downloads\\FlowWork\\data\\demonstrations\\demo_20261219_231902.json",
+  "version": 2,
+  "id": "job_search"
+}

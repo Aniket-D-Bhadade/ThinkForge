@@ -1,0 +1,94 @@
+{
+  "workflow_name": "job serach",
+  "objective": "Search for job listings by location and extract key details such as job location, experience requirements, and work mode from detail pages.",
+  "demonstration_summary": {
+    "what_user_did": [
+      "Navigated to Unstop home page and clicked on the Jobs tab.",
+      "Selected a job listing for 'Pre Sales Executive' to view its details.",
+      "Clicked on the location link 'Chennai' to filter job listings by location.",
+      "Highlighted specific details on the job detail page: Job Location, Experience, and Job Type/Timing."
+    ],
+    "why": "The user aimed to filter job openings by location and capture core job requirements and work settings from individual listing pages."
+  },
+  "search_recipe": {
+    "domain": "unstop.com",
+    "search_url_template": "https://unstop.com/job/jobs-in-{location}?location_search={location}&oppstatus=open",
+    "params": {
+      "query": "developer",
+      "location": "chennai"
+    },
+    "ui_steps": [
+      "Navigate to the main Jobs page on Unstop.",
+      "Filter jobs by location using the location search or filter links.",
+      "Click on a job card to open the detail view."
+    ],
+    "result_card_hints": "Job cards showing job title, company name, experience criteria, work arrangement, and primary location."
+  },
+  "fields": [
+    {
+      "name": "job_location",
+      "label": "Job Location",
+      "type": "text",
+      "required": true,
+      "description": "The city or location where the job is based.",
+      "synonyms": [
+        "location",
+        "job location(s)",
+        "work location",
+        "city"
+      ],
+      "examples_seen": [
+        "Chennai"
+      ]
+    },
+    {
+      "name": "experience_required",
+      "label": "Experience Required",
+      "type": "text",
+      "required": true,
+      "description": "Minimum experience or eligibility requirements for the candidate.",
+      "synonyms": [
+        "experience",
+        "eligibility",
+        "years of experience"
+      ],
+      "examples_seen": [
+        "No prior experience required"
+      ]
+    },
+    {
+      "name": "job_type",
+      "label": "Job Type",
+      "type": "text",
+      "required": true,
+      "description": "The operational setup or timing structure of the role (e.g., In Office, Remote, Hybrid).",
+      "synonyms": [
+        "job type/timing",
+        "work mode",
+        "employment type"
+      ],
+      "examples_seen": [
+        "In Office"
+      ]
+    }
+  ],
+  "rules": [
+    "Navigate to the full job detail page to confirm accurate metadata under explicit section headings.",
+    "Extract location values from dedicated 'Job Location(s)' headings.",
+    "Extract experience requirements from dedicated 'Experience' or 'Eligibility' sections.",
+    "Capture work mode details from 'Job Type/Timing' sections."
+  ],
+  "verification": [
+    "Verify that captured job location matches requested target location filter.",
+    "Flag listings missing experience requirements or work arrangement details."
+  ],
+  "uncertainties": [
+    "User stated 'salary' in the goal text, but no salary information was highlighted or displayed on the observed detail page.",
+    "Whether search by role keyword should be combined with location filtering."
+  ],
+  "clarifications": "",
+  "created_at": "2026-12-19T23:28:23",
+  "source_demonstration": "C:\\Users\\ASUS\\Downloads\\FlowWork\\data\\demonstrations\\demo_20261219_232647.json",
+  "version": 2,
+  "id": "job_serach"
+}

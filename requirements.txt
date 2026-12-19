@@ -1,0 +1,6 @@
+streamlit>=1.37
+playwright
+pandas
+requests
+python-dotenv
+google-genai

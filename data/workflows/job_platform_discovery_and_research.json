@@ -1,0 +1,64 @@
+{
+  "workflow_name": "Job Platform Discovery and Research",
+  "objective": "Explore and capture brand names and landing page text across multiple job portals and recruitment platforms.",
+  "demonstration_summary": {
+    "what_user_did": [
+      "Visited multiple hiring and career websites including Unstop, Indeed, LinkedIn, Wellfound, and Internshala.",
+      "Interacted with navigation buttons, company review sections, and sign-in entry points.",
+      "Highlighted brand names and headline text on platform homepages and FAQ sections.",
+      "Navigated away from network connection errors back to accessible platform homepages."
+    ],
+    "why": "To research and identify key job portals along with their platform names and general service descriptions."
+  },
+  "fields": [
+    {
+      "name": "platform_name",
+      "label": "Platform Name",
+      "type": "text",
+      "required": true,
+      "description": "The brand or service name of the recruitment platform.",
+      "synonyms": [
+        "company name",
+        "site name",
+        "portal name"
+      ],
+      "examples_seen": [
+        "LinkedIn",
+        "Wellfound"
+      ]
+    },
+    {
+      "name": "platform_headline",
+      "label": "Platform Headline",
+      "type": "text",
+      "required": false,
+      "description": "Introductory or main landing page text describing the platform's purpose.",
+      "synonyms": [
+        "tagline",
+        "hero text",
+        "main banner text"
+      ],
+      "examples_seen": [
+        "Your"
+      ]
+    }
+  ],
+  "rules": [
+    "Locate platform identity details from main headings, headers, or introductory FAQ sections.",
+    "Prefer main landing pages or 'About / FAQ' sections for key platform definitions.",
+    "If a site encounters security challenges or privacy errors, return to a known safe landing page."
+  ],
+  "verification": [
+    "Check that extracted platform names match the target domain identity.",
+    "Flag any empty fields when navigating across distinct job portals."
+  ],
+  "uncertainties": [
+    "Whether specific job role searches or filters were intended, as only platform homepages were visited.",
+    "Why partial words like 'Your' were highlighted instead of complete headlines or full sentences."
+  ],
+  "clarifications": "",
+  "created_at": "2026-12-19T18:36:24",
+  "source_demonstration": "C:\\Users\\ASUS\\Downloads\\FlowWork\\data\\demonstrations\\demo_20261219_183016.json",
+  "version": 1,
+  "id": "job_platform_discovery_and_research"
+}

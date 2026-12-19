@@ -1,0 +1,103 @@
+{
+  "workflow_name": "Job Listing Information Extraction",
+  "objective": "Extract key job posting details such as job title, location, registration/recruitment dates, and salary compensation from job portals.",
+  "demonstration_summary": {
+    "what_user_did": [
+      "Navigated to the job search portal.",
+      "Filtered job listings by role category (Content Writing) and open opportunity status.",
+      "Opened individual job detail pages from the search results.",
+      "Highlighted the job title, job location, recruitment start/deadline date, and salary range from the detail pages."
+    ],
+    "why": "The user wanted to collect structured details about active job openings for specific role types to compare options or compile a recruitment list."
+  },
+  "fields": [
+    {
+      "name": "job_title",
+      "label": "Job Title",
+      "type": "text",
+      "required": true,
+      "description": "The official title or role designation of the job listing.",
+      "synonyms": [
+        "role",
+        "position",
+        "vacancy title",
+        "designation"
+      ],
+      "examples_seen": [
+        "Content Writer",
+        "Content Creator"
+      ]
+    },
+    {
+      "name": "job_location",
+      "label": "Job Location",
+      "type": "text",
+      "required": true,
+      "description": "The city or geographic location where the job position is based.",
+      "synonyms": [
+        "location",
+        "work location",
+        "city",
+        "job location(s)"
+      ],
+      "examples_seen": [
+        "Ahmedabad"
+      ]
+    },
+    {
+      "name": "application_date",
+      "label": "Application / Recruitment Date",
+      "type": "datetime",
+      "required": false,
+      "description": "The start or deadline date/time for the recruitment process or application window.",
+      "synonyms": [
+        "recruitment date",
+        "application deadline",
+        "start date",
+        "last date to apply"
+      ],
+      "examples_seen": [
+        "17 Dec 26"
+      ]
+    },
+    {
+      "name": "salary_range",
+      "label": "Salary Range / Compensation",
+      "type": "text",
+      "required": false,
+      "description": "The stated pay range, CTC, or stipend offered for the role.",
+      "synonyms": [
+        "compensation",
+        "salary",
+        "pay scale",
+        "stipend",
+        "remuneration"
+      ],
+      "examples_seen": [
+        "3 LPA - 6 LPA Salary"
+      ]
+    }
+  ],
+  "rules": [
+    "Navigate to the open job listings section filtered by the target role category.",
+    "Open each matching job opportunity to access full role details.",
+    "Extract the main job title directly from the primary heading of the listing page.",
+    "Locate job location within the job summary section or under dedicated location headers.",
+    "Extract dates from the recruitment process section or application timeline if available.",
+    "Extract compensation or salary information whenever explicitly listed in the main overview."
+  ],
+  "verification": [
+    "Check that every extracted job entry includes a non-empty job title and location.",
+    "Verify that dates follow a consistent format if present.",
+    "Flag listings missing salary details as undisclosed compensation."
+  ],
+  "uncertainties": [
+    "It is unclear whether the date highlighted refers to the application opening date or the deadline date.",
+    "It is uncertain whether remote/hybrid work types should be categorized under job location or as a separate work mode attribute."
+  ],
+  "clarifications": "",
+  "created_at": "2026-12-19T19:57:52",
+  "source_demonstration": "C:\\Users\\ASUS\\Downloads\\FlowWork\\data\\demonstrations\\demo_20261219_195448.json",
+  "version": 1,
+  "id": "job_listing_information_extraction"
+}

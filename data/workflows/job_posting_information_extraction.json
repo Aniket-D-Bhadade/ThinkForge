@@ -1,0 +1,116 @@
+{
+  "workflow_name": "Job Posting Information Extraction",
+  "objective": "Extract structured details from job listings including title, deadline, eligibility, location, and salary.",
+  "demonstration_summary": {
+    "what_user_did": [
+      "Navigated to a job platform (Unstop) and searched for open Python Developer roles.",
+      "Selected a specific job listing to open its details page.",
+      "Highlighted key listing details: Job Title, Application Deadline, Eligibility, Job Location, and Salary.",
+      "Attempted to navigate to alternative job boards (Indeed, Naukri), but hit connection and security verification blocks."
+    ],
+    "why": "The user wanted to collect core metadata for python developer job opportunities across job platforms."
+  },
+  "fields": [
+    {
+      "name": "job_title",
+      "label": "Job Title",
+      "type": "text",
+      "required": true,
+      "description": "The official designation or title of the job opening.",
+      "synonyms": [
+        "Role",
+        "Position",
+        "Designation",
+        "Job Name"
+      ],
+      "examples_seen": [
+        "Python Developer"
+      ]
+    },
+    {
+      "name": "application_deadline",
+      "label": "Application Deadline",
+      "type": "date",
+      "required": true,
+      "description": "The final date by which candidates must submit their application.",
+      "synonyms": [
+        "Apply By",
+        "Last Date to Apply",
+        "Closing Date",
+        "Expiry Date"
+      ],
+      "examples_seen": [
+        "17 Sep 26"
+      ]
+    },
+    {
+      "name": "eligibility",
+      "label": "Eligibility",
+      "type": "text",
+      "required": true,
+      "description": "The required experience level or eligibility criteria for applicants.",
+      "synonyms": [
+        "Experience Required",
+        "Qualifications",
+        "Who Can Apply",
+        "Requirements"
+      ],
+      "examples_seen": [
+        "Fresher"
+      ]
+    },
+    {
+      "name": "job_location",
+      "label": "Job Location",
+      "type": "text",
+      "required": true,
+      "description": "The geographical location or work setup (e.g., city or remote) for the position.",
+      "synonyms": [
+        "Location",
+        "Work Location",
+        "City",
+        "Workplace"
+      ],
+      "examples_seen": [
+        "Gurgaon"
+      ]
+    },
+    {
+      "name": "salary",
+      "label": "Salary",
+      "type": "money",
+      "required": true,
+      "description": "The compensation amount or salary range specified for the role.",
+      "synonyms": [
+        "Compensation",
+        "CTC",
+        "Pay Rate",
+        "Package",
+        "Stipend"
+      ],
+      "examples_seen": [
+        "₹ 6.6 LPA Salary"
+      ]
+    }
+  ],
+  "rules": [
+    "Focus on open and active job postings.",
+    "Extract exact application deadlines from dedicated listing detail headers rather than general search cards.",
+    "Include currency units and period indicators (e.g. LPA, /month) in the salary string.",
+    "Prefer standardized eligibility criteria (e.g., experience level like 'Fresher' or candidate background) over general description text."
+  ],
+  "verification": [
+    "Verify all five required fields are populated before completing extraction.",
+    "Ensure the application deadline is a valid future or present date.",
+    "Confirm that the location accurately distinguishes between physical cities and remote/hybrid work modes."
+  ],
+  "uncertainties": [
+    "Whether multi-site cross-checking was intended, as secondary job portals were blocked by verification challenges during the demo.",
+    "Whether company name and direct application links were meant to be captured alongside listing metadata."
+  ],
+  "clarifications": "",
+  "created_at": "2026-12-19T18:03:59",
+  "source_demonstration": "C:\\Users\\ASUS\\Downloads\\FlowWork\\data\\demonstrations\\demo_20261219_175353.json",
+  "version": 1,
+  "id": "job_posting_information_extraction"
+}
